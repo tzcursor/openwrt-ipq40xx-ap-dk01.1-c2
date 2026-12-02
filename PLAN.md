@@ -45,7 +45,7 @@
 - [ ] Set up OpenWrt build environment (or CI).
 - [ ] Select target, enable the new device, build image.
 - [ ] Validate: image generates successfully, DTS compiles, no obvious errors.
-- [ ] (Optional) Unit tests: DTS schema checks, image checksums, script syntax.
+- [x] (Optional) Unit tests: DTS schema checks, image checksums, script syntax. (basic DTS content checks in scripts/validate_dts.py)
 
 ### Phase 5: Testing & Documentation [ ]
 - [ ] Hardware test if available: boot, ethernet, WiFi, flash.
@@ -62,6 +62,7 @@
 - Mark tasks complete in this file as work progresses and commit.
 - Research summary: see docs/RESEARCH.md
 - DTS skeleton: see dts/qcom-ipq4019-ap.dk01.1-c2.dts
+- Unit test: scripts/validate_dts.py
 
 ## References
 - OpenWrt PR #13270 (removal)

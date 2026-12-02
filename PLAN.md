@@ -23,12 +23,12 @@
 - [x] Review current ipq40xx device examples (e.g., similar reference or commercial boards).
 
 ### Phase 2: Device Tree & Kernel Support [ ]
-- [ ] Create modern `qcom-ipq4019-ap.dk01.1-c2.dts` based on current qcom-ipq4019.dtsi + historical additions (TCSR, ethernet enables, SPI NAND).
-- [ ] Define partitions for SPI NOR and SPI NAND.
-- [ ] Enable MDIO, ESS switch, EDMA, USB as needed.
-- [ ] Set compatible = "qcom,ap-dk01.1-c2", "qcom,ipq4019".
-- [ ] Memory size (historically 256MB).
-- [ ] Add to OpenWrt `target/linux/ipq40xx/dts/` or files/.
+- [x] Create modern `qcom-ipq4019-ap.dk01.1-c2.dts` based on current qcom-ipq4019.dtsi + historical additions (TCSR, ethernet enables, SPI NAND). (skeleton in dts/)
+- [ ] Define partitions for SPI NOR and SPI NAND. (partial: basic + ART)
+- [x] Enable MDIO, ESS switch, EDMA, USB as needed.
+- [x] Set compatible = "qcom,ap-dk01.1-c2", "qcom,ipq4019".
+- [x] Memory size (historically 256MB).
+- [ ] Add to OpenWrt `target/linux/ipq40xx/dts/` or files/. (pending full tree integration)
 
 ### Phase 3: Image & Board Integration [ ]
 - [ ] Add `Device/qcom_ap-dk01.1-c2` in `target/linux/ipq40xx/image/generic.mk`.
@@ -61,6 +61,7 @@
 - Prefer upstream-compatible DT syntax.
 - Mark tasks complete in this file as work progresses and commit.
 - Research summary: see docs/RESEARCH.md
+- DTS skeleton: see dts/qcom-ipq4019-ap.dk01.1-c2.dts
 
 ## References
 - OpenWrt PR #13270 (removal)

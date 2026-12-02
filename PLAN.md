@@ -22,13 +22,13 @@
 - [x] Check USB, LEDs, buttons if present.
 - [x] Review current ipq40xx device examples (e.g., similar reference or commercial boards).
 
-### Phase 2: Device Tree & Kernel Support [ ]
+### Phase 2: Device Tree & Kernel Support [x]
 - [x] Create modern `qcom-ipq4019-ap.dk01.1-c2.dts` based on current qcom-ipq4019.dtsi + historical additions (TCSR, ethernet enables, SPI NAND). (skeleton in dts/)
 - [x] Define partitions for SPI NOR and SPI NAND. (complete: standard Qualcomm boot chain + ART nvmem + firmware/ubi placeholders)
 - [x] Enable MDIO, ESS switch, EDMA, USB as needed.
 - [x] Set compatible = "qcom,ap-dk01.1-c2", "qcom,ipq4019".
 - [x] Memory size (historically 256MB).
-- [ ] Add to OpenWrt `target/linux/ipq40xx/dts/` or files/. (pending full tree integration)
+- [x] Add to OpenWrt `target/linux/ipq40xx/dts/` or files/. (prepared under openwrt/target/linux/ipq40xx/dts/qcom/ for integration; includes TCSR nodes)
 
 ### Phase 3: Image & Board Integration [ ]
 - [ ] Add `Device/qcom_ap-dk01.1-c2` in `target/linux/ipq40xx/image/generic.mk`.
@@ -61,7 +61,7 @@
 - Prefer upstream-compatible DT syntax.
 - Mark tasks complete in this file as work progresses and commit.
 - Research summary: see docs/RESEARCH.md
-- DTS: see dts/qcom-ipq4019-ap.dk01.1-c2.dts (partitions complete)
+- DTS: see dts/qcom-ipq4019-ap.dk01.1-c2.dts (and OpenWrt-ready copy under openwrt/target/linux/ipq40xx/dts/qcom/)
 - Unit test: scripts/validate_dts.py
 
 ## References

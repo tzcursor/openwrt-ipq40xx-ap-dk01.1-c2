@@ -23,6 +23,9 @@ def validate(dts_path: Path) -> bool:
         (r'label = "ubi"', "NAND ubi partition"),
         (r'&wifi0', "wifi0"),
         (r'precal@1000', "ART precal nvmem"),
+        (r'tcsr@194b000', "USB TCSR"),
+        (r'ess_tcsr@1953000', "ESS TCSR"),
+        (r'TCSR_WIFI_GLB_CFG', "WiFi TCSR"),
     ]
     ok = True
     for pattern, name in checks:

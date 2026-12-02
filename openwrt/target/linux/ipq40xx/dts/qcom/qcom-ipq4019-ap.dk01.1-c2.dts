@@ -1,0 +1,242 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Qualcomm Technologies, Inc. IPQ40xx/AP-DK01.1-C2
+ * Modernized device tree based on historical OpenWrt and upstream sources.
+ * Partitions follow standard Qualcomm IPQ40xx layout from historical C1 support
+ * and modern OpenWrt examples (labels with 0: prefix).
+ * TCSR nodes for USB host, ESS PSGMII, and WiFi from historical patches and
+ * current ipq40xx device examples (e.g. MikroTik hAP ac2).
+ *
+ * This copy is placed under the OpenWrt target path for easy integration
+ * into target/linux/ipq40xx/dts/qcom/ (post-2026 dedicated DTS directory move).
+ */
+
+#include "qcom-ipq4019.dtsi"
+#include <dt-bindings/soc/qcom,tcsr.h>
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+	model = "Qualcomm Technologies, Inc. IPQ40xx/AP-DK01.1-C2";
+	compatible = "qcom,ap-dk01.1-c2", "qcom,ipq4019";
+
+	memory {
+		device_type = "memory";
+		reg = <0x80000000 0x10000000>; /* 256 MB */
+	};
+
+	aliases {
+		serial0 = &blsp1_uart1;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	/* Optional reserved memory (from historical patches) */
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		smem@87e00000 {
+			reg = <0x87e00000 0x080000>;
+			no-map;
+		};
+
+		tz@87e80000 {
+			reg = <0x87e80000 0x180000>;
+			no-map;
+		};
+	};
+
+	soc {
+		/* TCSR for WiFi global config */
+		tcsr@1949000 {
+			compatible = "qcom,tcsr";
+			reg = <0x1949000 0x100>;
+			qcom,wifi_glb_cfg = <TCSR_WIFI_GLB_CFG>;
+		};
+
+		/* USB HS PHY host mode select */
+		tcsr@194b000 {
+			compatible = "qcom,tcsr";
+			reg = <0x194b000 0x100>;
+			qcom,usb-hsphy-mode-select = <TCSR_USB_HSPHY_HOST_MODE>;
+			status = "okay";
+		};
+
+		/* ESS interface select for PSGMII */
+		ess_tcsr@1953000 {
+			compatible = "qcom,tcsr";
+			reg = <0x1953000 0x1000>;
+			qcom,ess-interface-select = <TCSR_ESS_PSGMII>;
+		};
+
+		/* WiFi NoC memtype */
+		tcsr@1957000 {
+			compatible = "qcom,tcsr";
+			reg = <0x1957000 0x100>;
+			qcom,wifi_noc_memtype_m0_m2 = <TCSR_WIFI_NOC_MEMTYPE_M0_M2>;
+		};
+	};
+};
+
+&tlmm {
+	/* Pinmux for SPI CS if needed */
+};
+
+/* Enable essential peripherals based on historical patches */
+&mdio {
+	status = "okay";
+};
+
+&ess_switch {
+	status = "okay";
+};
+
+&ess_psgmii {
+	status = "okay";
+};
+
+&edma {
+	status = "okay";
+};
+
+/* SPI NOR + SPI NAND setup (C2 specific) */
+&blsp1_spi1 {
+	status = "okay";
+	cs-gpios = <&tlmm 54 GPIO_ACTIVE_HIGH>, <&tlmm 59 GPIO_ACTIVE_HIGH>;
+	num-cs = <2>;
+
+	/* SPI NOR on CS0 - standard Qualcomm boot partitions */
+	spi-nor@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "0:SBL1";
+				reg = <0x0 0x40000>;
+				read-only;
+			};
+
+			partition@40000 {
+				label = "0:MIBIB";
+				reg = <0x40000 0x20000>;
+				read-only;
+			};
+
+			partition@60000 {
+				label = "0:QSEE";
+				reg = <0x60000 0x60000>;
+				read-only;
+			};
+
+			partition@c0000 {
+				label = "0:CDT";
+				reg = <0xc0000 0x10000>;
+				read-only;
+			};
+
+			partition@d0000 {
+				label = "0:DDRPARAMS";
+				reg = <0xd0000 0x10000>;
+				read-only;
+			};
+
+			partition@e0000 {
+				label = "0:APPSBLENV";
+				reg = <0xe0000 0x10000>;
+				read-only;
+			};
+
+			partition@f0000 {
+				label = "0:APPSBL";
+				reg = <0xf0000 0x80000>;
+				read-only;
+			};
+
+			partition@170000 {
+				label = "0:ART";
+				reg = <0x170000 0x10000>;
+				read-only;
+
+				nvmem-layout {
+					compatible = "fixed-layout";
+					#address-cells = <1>;
+					#size-cells = <1>;
+
+					precal_art_1000: precal@1000 {
+						reg = <0x1000 0x2f20>;
+					};
+
+					precal_art_5000: precal@5000 {
+						reg = <0x5000 0x2f20>;
+					};
+				};
+			};
+
+			/* Remaining NOR space for firmware if chip is large enough (e.g. 32MB);
+			   for small NOR + NAND boards this may be unused or adjusted. */
+			partition@180000 {
+				label = "firmware";
+				reg = <0x180000 0x1a00000>; /* ~26MB, adjust per chip */
+				compatible = "denx,fit";
+			};
+		};
+	};
+
+	/* SPI NAND on CS1 - primary storage for C2 (typical 128MB or larger) */
+	spi-nand@1 {
+		compatible = "spi-nand";
+		reg = <1>;
+		spi-max-frequency = <24000000>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			/* Example layout; OEM may vary. Prefer UBI for modern OpenWrt. */
+			partition@0 {
+				label = "ubi";
+				reg = <0x0 0x8000000>; /* 128MB example; resize to actual chip */
+			};
+		};
+	};
+};
+
+/* USB host mode */
+&usb3_ss_phy {
+	status = "okay";
+};
+
+&usb3_hs_phy {
+	status = "okay";
+};
+
+&usb3 {
+	status = "okay";
+};
+
+&usb2_hs_phy {
+	status = "okay";
+};
+
+&usb2 {
+	status = "okay";
+};
+
+/* WiFi */
+&wifi0 {
+	status = "okay";
+};
+
+&wifi1 {
+	status = "okay";
+};

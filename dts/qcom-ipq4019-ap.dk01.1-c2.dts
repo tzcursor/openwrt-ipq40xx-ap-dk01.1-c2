@@ -4,6 +4,8 @@
  * Modernized device tree based on historical OpenWrt and upstream sources.
  * Partitions follow standard Qualcomm IPQ40xx layout from historical C1 support
  * and modern OpenWrt examples (labels with 0: prefix).
+ * TCSR nodes for USB host, ESS PSGMII, and WiFi from historical patches and
+ * current ipq40xx device examples (e.g. MikroTik hAP ac2).
  */
 
 #include "qcom-ipq4019.dtsi"
@@ -41,6 +43,37 @@
 		tz@87e80000 {
 			reg = <0x87e80000 0x180000>;
 			no-map;
+		};
+	};
+
+	soc {
+		/* TCSR for WiFi global config */
+		tcsr@1949000 {
+			compatible = "qcom,tcsr";
+			reg = <0x1949000 0x100>;
+			qcom,wifi_glb_cfg = <TCSR_WIFI_GLB_CFG>;
+		};
+
+		/* USB HS PHY host mode select */
+		tcsr@194b000 {
+			compatible = "qcom,tcsr";
+			reg = <0x194b000 0x100>;
+			qcom,usb-hsphy-mode-select = <TCSR_USB_HSPHY_HOST_MODE>;
+			status = "okay";
+		};
+
+		/* ESS interface select for PSGMII */
+		ess_tcsr@1953000 {
+			compatible = "qcom,tcsr";
+			reg = <0x1953000 0x1000>;
+			qcom,ess-interface-select = <TCSR_ESS_PSGMII>;
+		};
+
+		/* WiFi NoC memtype */
+		tcsr@1957000 {
+			compatible = "qcom,tcsr";
+			reg = <0x1957000 0x100>;
+			qcom,wifi_noc_memtype_m0_m2 = <TCSR_WIFI_NOC_MEMTYPE_M0_M2>;
 		};
 	};
 };

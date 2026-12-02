@@ -24,7 +24,7 @@
 
 ### Phase 2: Device Tree & Kernel Support [ ]
 - [x] Create modern `qcom-ipq4019-ap.dk01.1-c2.dts` based on current qcom-ipq4019.dtsi + historical additions (TCSR, ethernet enables, SPI NAND). (skeleton in dts/)
-- [ ] Define partitions for SPI NOR and SPI NAND. (partial: basic + ART)
+- [x] Define partitions for SPI NOR and SPI NAND. (complete: standard Qualcomm boot chain + ART nvmem + firmware/ubi placeholders)
 - [x] Enable MDIO, ESS switch, EDMA, USB as needed.
 - [x] Set compatible = "qcom,ap-dk01.1-c2", "qcom,ipq4019".
 - [x] Memory size (historically 256MB).
@@ -61,7 +61,7 @@
 - Prefer upstream-compatible DT syntax.
 - Mark tasks complete in this file as work progresses and commit.
 - Research summary: see docs/RESEARCH.md
-- DTS skeleton: see dts/qcom-ipq4019-ap.dk01.1-c2.dts
+- DTS: see dts/qcom-ipq4019-ap.dk01.1-c2.dts (partitions complete)
 - Unit test: scripts/validate_dts.py
 
 ## References

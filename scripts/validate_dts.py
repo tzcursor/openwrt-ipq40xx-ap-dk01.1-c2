@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Basic validation for the AP-DK01.1-C2 DTS skeleton.
-Checks for required nodes and properties. Not a full dtc compile.
+"""Basic validation for the AP-DK01.1-C2 DTS.
+Checks for required nodes, properties, and key partitions. Not a full dtc compile.
 """
 import re
 import sys
@@ -16,8 +16,13 @@ def validate(dts_path: Path) -> bool:
         (r'&ess_switch', "ess switch"),
         (r'&edma', "edma"),
         (r'spi-nand@1', "SPI NAND"),
-        (r'label = "ART"', "ART partition"),
+        (r'label = "0:SBL1"', "SBL1 partition"),
+        (r'label = "0:MIBIB"', "MIBIB partition"),
+        (r'label = "0:QSEE"', "QSEE partition"),
+        (r'label = "0:ART"', "ART partition"),
+        (r'label = "ubi"', "NAND ubi partition"),
         (r'&wifi0', "wifi0"),
+        (r'precal@1000', "ART precal nvmem"),
     ]
     ok = True
     for pattern, name in checks:

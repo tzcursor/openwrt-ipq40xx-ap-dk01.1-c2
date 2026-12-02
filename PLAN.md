@@ -14,13 +14,13 @@
 
 ## Tasks
 
-### Phase 1: Research & Reference Collection [ ]
-- [ ] Collect historical DTS patches for DK01.1 (C1 and C2) from OpenWrt git history and upstream.
-- [ ] Identify flash layout: SPI NOR partitions (SBL1, MIBIB, QSEE, CDT, DDRPARAMS, APPSBLENV, APPSBL, ART, etc.) + SPI NAND.
-- [ ] Note WiFi caldata extraction (ART partition offsets for ath10k).
-- [ ] Confirm Ethernet: QCA8075, PSGMII, EDMA.
-- [ ] Check USB, LEDs, buttons if present.
-- [ ] Review current ipq40xx device examples (e.g., similar reference or commercial boards).
+### Phase 1: Research & Reference Collection [x]
+- [x] Collect historical DTS patches for DK01.1 (C1 and C2) from OpenWrt git history and upstream.
+- [x] Identify flash layout: SPI NOR partitions (SBL1, MIBIB, QSEE, CDT, DDRPARAMS, APPSBLENV, APPSBL, ART, etc.) + SPI NAND.
+- [x] Note WiFi caldata extraction (ART partition offsets for ath10k).
+- [x] Confirm Ethernet: QCA8075, PSGMII, EDMA.
+- [x] Check USB, LEDs, buttons if present.
+- [x] Review current ipq40xx device examples (e.g., similar reference or commercial boards).
 
 ### Phase 2: Device Tree & Kernel Support [ ]
 - [ ] Create modern `qcom-ipq4019-ap.dk01.1-c2.dts` based on current qcom-ipq4019.dtsi + historical additions (TCSR, ethernet enables, SPI NAND).
@@ -60,6 +60,7 @@
 - Start with C1-like SPI NOR support and extend for C2 SPI-NAND.
 - Prefer upstream-compatible DT syntax.
 - Mark tasks complete in this file as work progresses and commit.
+- Research summary: see docs/RESEARCH.md
 
 ## References
 - OpenWrt PR #13270 (removal)
